@@ -5,10 +5,14 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Adapter
 import com.example.islami.R
 import com.example.islami.databinding.FragmentQuranBinding
+import com.example.islami.home.adapters.ChaptersAdapter
+import com.example.islami.home.model.AppConstants
 
 class QuranFragment : Fragment() {
+    lateinit var adapter: ChaptersAdapter
     lateinit var binding: FragmentQuranBinding
 
     override fun onCreateView(
@@ -27,5 +31,7 @@ class QuranFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        adapter = ChaptersAdapter(AppConstants.getChapters())
+        binding.chapterListRecyclerView.adapter = adapter
     }
 }
